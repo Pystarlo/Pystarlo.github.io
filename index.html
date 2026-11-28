@@ -3,25 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chuah Poh Yee (Pystarlo)</title>
+  <title>Chuah Poh Yee — Pystarlo</title>
   <meta name="description" content="Personal homepage of Chuah Poh Yee (Pystarlo), UTAR 2026 June Intake student." />
   <style>
+    /* Design System */
     :root {
-      --bg: #111215;
-      --bg-elevated: rgba(25, 27, 32, 0.88);
-      --bg-elevated-hover: rgba(34, 37, 44, 0.95);
-      --border: #262930;
-      --border-strong: #3b404c;
-      --text: #eceef2;
-      --text-secondary: #a1a7b3;
-      --text-muted: #707784;
-      --accent: #f3f4f6;
-      --pill-bg: rgba(255, 255, 255, 0.05);
-      --radius: 12px;
-      --max-w: 760px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 72px;
+
+      --radius-outer: 16px;
+      --pad-outer: 8px;
+      --radius-inner: calc(var(--radius-outer) - var(--pad-outer));
+
+      --container-max: 1040px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dark Mode (Default: Minimal Dark + Speckled Graphite) */
+      --bg: #0c0d10;
+      --surface: rgba(20, 22, 27, 0.86);
+      --surface-inner: rgba(28, 31, 38, 0.78);
+      --surface-hover: rgba(36, 40, 49, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --text-primary: #f5f7fa;
+      --text-secondary: #bcc3cf;
+      --text-muted: #8b93a1;
+
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+
+      --cta-bg: #f5f7fa;
+      --cta-bg-hover: #ffffff;
+      --cta-ink: #0c0d10;
+
+      --skeleton-base: rgba(255, 255, 255, 0.06);
+      --skeleton-shine: rgba(255, 255, 255, 0.14);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    * {
+    [data-theme="light"] {
+      --bg: #eff1f4;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-inner: rgba(241, 243, 247, 0.9);
+      --surface-hover: rgba(232, 236, 242, 0.98);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.24);
+
+      --text-primary: #111318;
+      --text-secondary: #3f4654;
+      --text-muted: #5c6475;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+
+      --cta-bg: #1d4ed8;
+      --cta-bg-hover: #1e40af;
+      --cta-ink: #ffffff;
+
+      --skeleton-base: rgba(15, 23, 42, 0.07);
+      --skeleton-shine: rgba(15, 23, 42, 0.14);
+      --shadow-card: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -30,44 +88,54 @@
     html {
       scroll-behavior: smooth;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-primary);
     }
 
     body {
       position: relative;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.65;
-      color: var(--text);
+      font-family: var(--font-sans);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
-        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px, 13px 13px;
-      background-position: 0 0, 0 0, 0 0, 6px 8px;
+      color: var(--text-primary);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Fine speckled graphite grain overlay */
-    body::before {
-      content: "";
+    /* Animated Speckled Graphite Backdrop */
+    .graphite-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .graphite-vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.14;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.75'/%3E%3C/svg%3E");
+      background:
+        radial-gradient(ellipse 80% 60% at 58% 36%, rgba(255, 255, 255, 0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 100% 90% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
     }
 
-    .page {
+    [data-theme="light"] .graphite-vignette {
+      background:
+        radial-gradient(ellipse 80% 60% at 58% 36%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 100% 90% at 50% 50%, transparent 55%, rgba(15, 23, 42, 0.07) 100%);
+    }
+
+    .shell {
       position: relative;
       z-index: 1;
-      width: min(var(--max-w), 100%);
+      width: min(var(--container-max), 100%);
       margin: 0 auto;
-      padding: 2rem 1.5rem 3.5rem;
+      padding: var(--space-5) var(--space-5) var(--space-8);
     }
 
     a {
@@ -75,347 +143,769 @@
       text-decoration: none;
     }
 
-    /* Navigation */
-    header {
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Consistent Stroke Icons */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Header */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
+      gap: var(--space-4);
+      padding-bottom: var(--space-6);
     }
 
     .brand {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: var(--text);
+      color: var(--text-primary);
     }
 
-    .brand span {
-      color: var(--text-muted);
-    }
-
-    nav {
+    .nav-group {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      font-size: 0.9rem;
+      gap: var(--space-5);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      font-size: 0.92rem;
+      font-weight: 500;
       color: var(--text-secondary);
     }
 
-    nav a {
-      padding: 0.35rem 0;
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       transition: color 0.15s ease;
     }
 
-    nav a:hover {
-      color: var(--text);
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
     }
 
-    /* Hero / Intro */
-    .intro {
-      padding: 3.5rem 0 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.75rem;
-      margin-bottom: 1.25rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #a3a9b5;
-      display: inline-block;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 6vw, 2.85rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-      margin-bottom: 0.45rem;
-    }
-
-    .handle {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 1.35rem;
-    }
-
-    .intro p {
-      color: var(--text-secondary);
-      font-size: 1.03rem;
-      max-width: 58ch;
-      margin-bottom: 1.85rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      min-height: 44px;
-      padding: 0.65rem 1.15rem;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 500;
+      gap: var(--space-2);
+      min-height: 40px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-inner);
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .btn:hover {
-      background: var(--bg-elevated-hover);
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .theme-toggle svg {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-toggle.is-toggling svg {
+      transform: rotate(180deg);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+      gap: var(--space-6);
+      align-items: end;
+      padding: var(--space-6) 0 var(--space-8);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.038em;
+      text-wrap: balance;
+      max-width: 14ch;
+      margin-left: -0.04em; /* Optical alignment with body copy below */
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      padding-top: var(--space-2);
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 48px;
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-inner);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.25);
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.32);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0);
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 48px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cta-secondary:hover {
+      background: var(--surface-hover);
       border-color: var(--border-strong);
       transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #111215;
+    .cta-secondary.is-copied {
       border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* Outer Panel with Inner = Outer - Padding */
+    .panel-outer {
+      border-radius: var(--radius-outer);
+      padding: var(--pad-outer);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3) var(--space-3);
+    }
+
+    .panel-title {
+      font-size: 0.92rem;
       font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .btn-primary:hover {
-      background: #ffffff;
-      border-color: #ffffff;
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      min-height: 32px;
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-inner);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    /* Sections */
-    section {
-      padding: 2.75rem 0;
-      border-bottom: 1px solid var(--border);
+    .refresh-btn:hover {
+      background: var(--surface-inner);
+      color: var(--text-primary);
     }
 
-    .section-header {
+    .refresh-btn.is-loading .icon {
+      animation: spin 0.75s linear infinite;
+    }
+
+    .panel-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-3);
+      border-radius: var(--radius-inner);
+      background: var(--surface-inner);
+      transition: background-color 0.15s ease;
+    }
+
+    .panel-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .row-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .row-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bars {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .bar {
+      width: 4px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      transition: background-color 0.25s ease;
+    }
+
+    .bar.is-active {
+      background: var(--text-primary);
+    }
+
+    .bar.is-accent {
+      background: var(--accent);
+    }
+
+    .row-stat {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Loading Skeletons */
+    .skeleton {
+      display: inline-block;
+      border-radius: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-shine) 50%,
+        var(--skeleton-base) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+
+    .panel-outer[aria-busy="true"] .live-value {
+      display: none;
+    }
+
+    .panel-outer[aria-busy="false"] .skeleton {
+      display: none;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      padding-top: var(--space-7);
+    }
+
+    .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.35rem;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
     }
 
-    h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      font-weight: 600;
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .section-link:hover {
+      color: var(--accent-hover);
     }
 
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: var(--space-4);
     }
 
     .project-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 1.25rem;
-      border-radius: var(--radius);
+      gap: var(--space-5);
+      border-radius: var(--radius-outer);
+      padding: var(--pad-outer);
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
     }
 
     .project-card:hover {
-      background: var(--bg-elevated-hover);
       border-color: var(--border-strong);
+      background: var(--surface-hover);
       transform: translateY(-2px);
+    }
+
+    .project-body {
+      padding: var(--space-4) var(--space-4) var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
     }
 
     .project-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.45rem;
+      gap: var(--space-3);
     }
 
-    .project-card h3 {
-      font-size: 1.02rem;
+    .project-title {
+      font-size: 1.2rem;
       font-weight: 600;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
-    .arrow {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
-
-    .project-card p {
-      font-size: 0.92rem;
+    .project-desc {
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.6;
+      text-wrap: pretty;
     }
 
-    .tags {
+    .project-foot {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-inner);
+      background: var(--surface-inner);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
     }
 
-    .tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
+    .project-card.is-featured {
+      grid-column: span 2;
+    }
+
+    .project-card.is-featured .project-title {
+      font-size: 1.38rem;
     }
 
     /* Footer */
     footer {
-      padding-top: 2rem;
+      margin-top: var(--space-8);
+      padding-top: var(--space-5);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.86rem;
+      gap: var(--space-4);
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
     footer a {
       color: var(--text-secondary);
-      border-bottom: 1px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease;
     }
 
     footer a:hover {
-      color: var(--text);
-      border-bottom-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Status Toast Feedback */
+    .feedback-toast {
+      position: fixed;
+      bottom: var(--space-5);
+      right: var(--space-5);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-inner);
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feedback-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+        padding: var(--space-5) 0 var(--space-7);
+      }
+
+      .project-card.is-featured {
+        grid-column: span 1;
+      }
     }
 
     @media (max-width: 640px) {
-      .page {
-        padding: 1.25rem 1.1rem 2.5rem;
+      .shell {
+        padding: var(--space-4) var(--space-4) var(--space-7);
       }
 
-      header {
-        padding-bottom: 1.5rem;
+      .topbar {
+        padding-bottom: var(--space-5);
       }
 
-      nav {
-        gap: 0.9rem;
-        font-size: 0.86rem;
+      .nav-group {
+        gap: var(--space-3);
       }
 
-      .intro {
-        padding: 2.25rem 0 2.25rem;
-      }
-
-      section {
-        padding: 2rem 0;
+      .nav-links {
+        gap: var(--space-4);
       }
 
       .projects-grid {
         grid-template-columns: 1fr;
       }
 
-      .actions .btn {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-primary,
+      .cta-secondary {
         width: 100%;
+      }
+
+      .feedback-toast {
+        left: var(--space-4);
+        right: var(--space-4);
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <a href="#" class="brand">pystarlo<span>.github.io</span></a>
-      <nav aria-label="Primary">
-        <a href="#intro">Intro</a>
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+  <canvas id="graphite-canvas" class="graphite-canvas" aria-hidden="true"></canvas>
+  <div class="graphite-vignette" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <a href="#" class="brand">Pystarlo</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#projects">Work</a>
+          <a href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg id="theme-icon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
     </header>
 
     <main>
-      <section id="intro" class="intro">
-        <div class="meta-pill">
-          <span class="dot" aria-hidden="true"></span>
-          <span>UTAR · 2026 June Intake</span>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <h1 id="hero-heading">Chuah Poh Yee builds clean software on the web.</h1>
+          <p class="hero-lead">
+            Known as Pystarlo. A UTAR 2026 June Intake student focused on practical coding,
+            clear interfaces, and steady open-source projects.
+          </p>
+          <div class="hero-actions">
+            <a class="cta-primary" href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">
+              <span>Explore GitHub</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+            <button id="copy-handle" class="cta-secondary" type="button">
+              <svg id="copy-icon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-label">Copy github.com/Pystarlo</span>
+            </button>
+          </div>
         </div>
-        <h1>Chuah Poh Yee</h1>
-        <p class="handle">@Pystarlo</p>
-        <p>
-          Hi, I'm Chuah Poh Yee, also known as Pystarlo. I'm a UTAR 2026 June Intake student
-          interested in programming, building clean software, and exploring new tools along the way.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-            </svg>
-            GitHub (@Pystarlo)
-          </a>
-          <a class="btn" href="#projects">View Projects</a>
-        </div>
+
+        <aside id="live-panel" class="panel-outer" aria-busy="true" aria-label="GitHub profile summary">
+          <div class="panel-header">
+            <span class="panel-title">Profile Activity</span>
+            <button id="refresh-stats" class="refresh-btn" type="button" aria-label="Refresh GitHub activity">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <path d="M21 3v6h-6"></path>
+              </svg>
+              <span>Sync</span>
+            </button>
+          </div>
+
+          <div class="panel-list">
+            <div class="panel-row">
+              <div class="row-main">
+                <span class="row-name">UTAR Intake</span>
+                <span class="row-sub">Undergraduate student</span>
+              </div>
+              <div class="row-metric">
+                <div class="bars" aria-hidden="true">
+                  <span class="bar is-accent"></span>
+                  <span class="bar is-accent"></span>
+                  <span class="bar is-accent"></span>
+                  <span class="bar is-accent"></span>
+                </div>
+                <span class="row-stat num">2026-06</span>
+              </div>
+            </div>
+
+            <a class="panel-row" href="https://github.com/Pystarlo?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <div class="row-main">
+                <span class="row-name">Public Repositories</span>
+                <span class="row-sub mono">github.com/Pystarlo</span>
+              </div>
+              <div class="row-metric">
+                <div class="bars" aria-hidden="true">
+                  <span class="bar is-active"></span>
+                  <span class="bar is-active"></span>
+                  <span class="bar is-active"></span>
+                  <span class="bar"></span>
+                </div>
+                <span class="skeleton" style="width: 48px; height: 14px;"></span>
+                <span id="stat-repos" class="row-stat num live-value">1 repo</span>
+              </div>
+            </a>
+
+            <div class="panel-row">
+              <div class="row-main">
+                <span class="row-name">Latest Update</span>
+                <span class="row-sub" id="stat-latest-name">Pystarlo.github.io</span>
+              </div>
+              <div class="row-metric">
+                <span class="skeleton" style="width: 64px; height: 14px;"></span>
+                <span id="stat-updated" class="row-stat num live-value">2026</span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <section id="projects">
-        <div class="section-header">
-          <h2>Projects</h2>
+      <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 id="projects-heading">Selected Repositories &amp; Coursework</h2>
+          <a class="section-link" href="https://github.com/Pystarlo?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span>All repositories</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </a>
         </div>
+
         <div class="projects-grid">
-          <a class="project-card" href="https://github.com/Pystarlo/Pystarlo.github.io" target="_blank" rel="noopener noreferrer">
-            <div>
+          <a class="project-card is-featured" href="https://github.com/Pystarlo/Pystarlo.github.io" target="_blank" rel="noopener noreferrer">
+            <div class="project-body">
               <div class="project-top">
-                <h3>Pystarlo.github.io</h3>
-                <span class="arrow" aria-hidden="true">&#8599;</span>
+                <h3 class="project-title">Pystarlo.github.io</h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
               </div>
-              <p>
-                My minimal personal homepage built as a single-file HTML/CSS site and hosted on GitHub Pages.
+              <p class="project-desc">
+                Single-file personal homepage built with inline CSS, animated speckled graphite canvas lighting,
+                and dual light/dark themes with zero external frameworks.
               </p>
             </div>
-            <div class="tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">GitHub Pages</span>
+            <div class="project-foot">
+              <span class="mono">HTML · CSS · Canvas</span>
+              <span class="num">2026</span>
             </div>
           </a>
 
           <a class="project-card" href="https://github.com/Pystarlo?tab=repositories" target="_blank" rel="noopener noreferrer">
-            <div>
+            <div class="project-body">
               <div class="project-top">
-                <h3>UTAR Coursework &amp; Experiments</h3>
-                <span class="arrow" aria-hidden="true">&#8599;</span>
+                <h3 class="project-title">UTAR Coursework Archive</h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
               </div>
-              <p>
-                Coding exercises, small utilities, and upcoming projects from my 2026 June Intake journey.
+              <p class="project-desc">
+                Structured programming exercises, lab notes, and small software assignments built during the 2026 June Intake.
               </p>
             </div>
-            <div class="tags">
-              <span class="tag">Learning</span>
-              <span class="tag">Open Source</span>
+            <div class="project-foot">
+              <span class="mono">Coursework</span>
+              <span class="num">2026</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Open-Source Experiments</h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </div>
+              <p class="project-desc">
+                Practical command-line tools and frontend prototypes exploring fast, minimalist developer workflows.
+              </p>
+            </div>
+            <div class="project-foot">
+              <span class="mono">Utilities</span>
+              <span class="num">Active</span>
             </div>
           </a>
         </div>
@@ -423,9 +913,298 @@
     </main>
 
     <footer>
-      <span>Chuah Poh Yee &middot; Pystarlo</span>
+      <span>Chuah Poh Yee (Pystarlo)</span>
       <a href="https://github.com/Pystarlo" target="_blank" rel="noopener noreferrer">github.com/Pystarlo</a>
     </footer>
   </div>
+
+  <div id="feedback-toast" class="feedback-toast" role="status" aria-live="polite">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6L9 17l-5-5"></path>
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeLabel = document.getElementById("theme-label");
+      const copyBtn = document.getElementById("copy-handle");
+      const copyLabel = document.getElementById("copy-label");
+      const copyIcon = document.getElementById("copy-icon");
+      const livePanel = document.getElementById("live-panel");
+      const refreshBtn = document.getElementById("refresh-stats");
+      const statRepos = document.getElementById("stat-repos");
+      const statLatestName = document.getElementById("stat-latest-name");
+      const statUpdated = document.getElementById("stat-updated");
+      const toast = document.getElementById("feedback-toast");
+      const toastMsg = document.getElementById("toast-message");
+
+      let toastTimer = null;
+      function showToast(text) {
+        toastMsg.textContent = text;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      /* Theme System */
+      const savedTheme = localStorage.getItem("theme");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      let currentTheme = savedTheme || (prefersLight ? "light" : "dark");
+
+      function renderTheme(theme) {
+        currentTheme = theme;
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          themeLabel.textContent = "Dark";
+          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        } else {
+          root.removeAttribute("data-theme");
+          themeLabel.textContent = "Light";
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+        }
+      }
+
+      renderTheme(currentTheme);
+
+      themeBtn.addEventListener("click", function () {
+        themeBtn.classList.add("is-toggling");
+        const next = currentTheme === "light" ? "dark" : "light";
+        localStorage.setItem("theme", next);
+        renderTheme(next);
+        buildSpeckleTile();
+        showToast(next === "light" ? "Light graphite mode" : "Dark graphite mode");
+        setTimeout(function () {
+          themeBtn.classList.remove("is-toggling");
+        }, 350);
+      });
+
+      /* Copy Feedback */
+      let copyTimer = null;
+      copyBtn.addEventListener("click", async function () {
+        const url = "https://github.com/Pystarlo";
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (_) {
+          const input = document.createElement("input");
+          input.value = url;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand("copy");
+          document.body.removeChild(input);
+        }
+        copyBtn.classList.add("is-copied");
+        copyLabel.textContent = "Copied URL";
+        copyIcon.innerHTML = '<path d="M20 6L9 17l-5-5"></path>';
+        showToast("Copied github.com/Pystarlo");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.classList.remove("is-copied");
+          copyLabel.textContent = "Copy github.com/Pystarlo";
+          copyIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+        }, 2000);
+      });
+
+      /* Live GitHub Stats with Loading State */
+      async function fetchGitHubStats(manual) {
+        livePanel.setAttribute("aria-busy", "true");
+        refreshBtn.classList.add("is-loading");
+        const minWait = new Promise(function (resolve) {
+          setTimeout(resolve, manual ? 450 : 320);
+        });
+
+        try {
+          const [userRes, reposRes] = await Promise.all([
+            fetch("https://api.github.com/users/Pystarlo"),
+            fetch("https://api.github.com/users/Pystarlo/repos?sort=updated&per_page=1"),
+            minWait
+          ]);
+
+          if (userRes.ok) {
+            const user = await userRes.json();
+            const count = Number(user.public_repos) || 1;
+            statRepos.textContent = count + (count === 1 ? " repo" : " repos");
+          }
+
+          if (reposRes.ok) {
+            const repos = await reposRes.json();
+            if (Array.isArray(repos) && repos.length > 0) {
+              statLatestName.textContent = repos[0].name || "Pystarlo.github.io";
+              const updated = repos[0].pushed_at ? repos[0].pushed_at.slice(0, 10) : "2026";
+              statUpdated.textContent = updated;
+            }
+          }
+
+          if (manual) {
+            showToast("Profile synced with GitHub");
+          }
+        } catch (_) {
+          await minWait;
+          if (manual) {
+            showToast("Showing cached profile info");
+          }
+        } finally {
+          livePanel.setAttribute("aria-busy", "false");
+          refreshBtn.classList.remove("is-loading");
+        }
+      }
+
+      refreshBtn.addEventListener("click", function () {
+        fetchGitHubStats(true);
+      });
+
+      fetchGitHubStats(false);
+
+      /* Animated Speckled Graphite Texture */
+      const canvas = document.getElementById("graphite-canvas");
+      const ctx = canvas.getContext("2d");
+      const tileSize = 256;
+      const tile = document.createElement("canvas");
+      tile.width = tileSize;
+      tile.height = tileSize;
+      const tileCtx = tile.getContext("2d");
+      let shimmerDots = [];
+      let rafId = null;
+
+      function buildSpeckleTile() {
+        const isLight = currentTheme === "light";
+        const imgData = tileCtx.createImageData(tileSize, tileSize);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = Math.random();
+          if (isLight) {
+            // Light mineral graphite grain
+            const base = 238;
+            const grit = r > 0.9 ? -38 : r > 0.72 ? -18 : r < 0.08 ? 14 : -5;
+            const v = Math.max(0, Math.min(255, base + grit));
+            data[i] = v;
+            data[i + 1] = v + 1;
+            data[i + 2] = Math.min(255, v + 3);
+            data[i + 3] = 255;
+          } else {
+            // Dark speckled graphite grain matching mineral charcoal texture
+            const base = 14;
+            let boost = 0;
+            if (r > 0.965) {
+              boost = 82 + Math.floor(Math.random() * 65);
+            } else if (r > 0.86) {
+              boost = 34 + Math.floor(Math.random() * 35);
+            } else if (r > 0.62) {
+              boost = 12 + Math.floor(Math.random() * 14);
+            }
+            const v = Math.min(255, base + boost);
+            data[i] = v;
+            data[i + 1] = v + 1;
+            data[i + 2] = Math.min(255, v + 3);
+            data[i + 3] = 255;
+          }
+        }
+        tileCtx.putImageData(imgData, 0, 0);
+      }
+
+      function seedShimmerDots() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const count = Math.min(420, Math.max(180, Math.floor((w * h) / 4800)));
+        shimmerDots = [];
+        for (let i = 0; i < count; i++) {
+          shimmerDots.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: Math.random() > 0.8 ? 1.7 : 1.1,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.6 + Math.random() * 1.4,
+            dx: (Math.random() - 0.5) * 0.08,
+            dy: (Math.random() - 0.5) * 0.08
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        seedShimmerDots();
+      }
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let startTime = performance.now();
+
+      function drawFrame(now) {
+        const t = (now - startTime) * 0.001;
+        const w = canvas.width;
+        const h = canvas.height;
+        const isLight = currentTheme === "light";
+
+        // Tile static fine graphite grain
+        const pattern = ctx.createPattern(tile, "repeat");
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft animated ambient sheen sweeping gently across the graphite
+        const beamX = w * (0.52 + Math.sin(t * 0.18) * 0.14);
+        const beamY = h * (0.34 + Math.cos(t * 0.14) * 0.08);
+        const radius = Math.max(w, h) * 0.65;
+        const grad = ctx.createRadialGradient(beamX, beamY, 0, beamX, beamY, radius);
+        if (isLight) {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+          grad.addColorStop(1, "rgba(15, 23, 42, 0.03)");
+        } else {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.09)");
+          grad.addColorStop(0.5, "rgba(255, 255, 255, 0.02)");
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Animated mineral speckles catching the light
+        for (let i = 0; i < shimmerDots.length; i++) {
+          const d = shimmerDots[i];
+          if (!reducedMotion) {
+            d.x = (d.x + d.dx + w) % w;
+            d.y = (d.y + d.dy + h) % h;
+          }
+          const twinkle = reducedMotion ? 0.5 : 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(t * d.speed + d.phase));
+          const dist = Math.hypot(d.x - beamX, d.y - beamY);
+          const lightBoost = Math.max(0.25, 1 - dist / (radius * 0.9));
+          const alpha = (isLight ? 0.14 : 0.42) * twinkle * lightBoost;
+          ctx.fillStyle = isLight
+            ? "rgba(30, 41, 59, " + alpha.toFixed(3) + ")"
+            : "rgba(235, 240, 248, " + alpha.toFixed(3) + ")";
+          ctx.fillRect(d.x, d.y, d.size, d.size);
+        }
+
+        if (!reducedMotion) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      buildSpeckleTile();
+      resizeCanvas();
+      rafId = requestAnimationFrame(drawFrame);
+
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+        if (reducedMotion) {
+          drawFrame(performance.now());
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !reducedMotion && !rafId) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
